@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffea: Império do Café</title>
+<meta name="claude:search" content="Site do jogo de estratégia Coffea: Império do Café. Mostra o jogo, as quatro eras e os quatro países, traz imagens, controles, requisitos e o passo a passo para baixar e instalar a versão de teste no Windows. Visual de madeira, juta e couro, com foto de cafezal.">
+<meta name="description" content="Jogo de estratégia para Windows. Da mata à fazenda do futuro, uma disputa de café, sem guerra. Baixe a versão de teste.">
+<meta name="theme-color" content="#1c0f08">
+<meta property="og:title" content="Coffea: Império do Café">
+<meta property="og:description" content="Do pé à xícara. Uma disputa de café, sem guerra. Baixe a versão de teste para Windows.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://contatorockscoffee-arch.github.io/coffea/img/compartilhar.jpg">
+<link rel="icon" href="img/icone.png">
+<style>
+@font-face{font-family:Alegreya;src:url(fontes/alegreya-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:Alegreya;src:url(fontes/alegreya-latin-wght-italic.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Alegreya Sans';src:url(fontes/alegreya-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Alegreya Sans';src:url(fontes/alegreya-sans-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--torra:#1c0f08;--creme:#f8ead0;--ouro:#f0c878;--tinta:#33190b;--cereja:#9c1f1b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color-scheme:dark;background:var(--torra);color:var(--creme);font:400 18px/1.55 'Alegreya Sans',Candara,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--ouro)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h2{font:700 clamp(32px,4.4vw,50px)/1.06 Alegreya,Georgia,serif;text-wrap:balance}
+h3{font:700 24px/1.2 Alegreya,Georgia,serif}
+.caixa{width:min(1200px,100% - 40px);margin-inline:auto}
+.faixa{padding-block:clamp(56px,7vw,100px)}
+.intro{max-width:60ch;margin-top:14px;font-size:20px}
+:focus-visible{outline:3px solid #ffe39a;outline-offset:3px}
+.couro{background:#24140b url(img/couro.jpg) center/300px}
+.juta{background:linear-gradient(#f1deb4e6,#f1deb4e6),#f1deb4 url(img/juta.jpg) center/260px;color:var(--tinta)}
+
+header{position:sticky;top:0;z-index:5;background:#1c0f08 url(img/couro.jpg) center/300px;border-bottom:2px solid #b07a35;box-shadow:0 4px 18px #0009}
+header .caixa{display:flex;align-items:center;gap:26px;height:64px}
+header img{height:38px;width:auto}
+nav{display:flex;gap:24px;margin-left:auto}
+nav a{color:var(--creme);text-decoration:none;font-weight:700;padding:10px 0}
+nav a:hover{color:var(--ouro)}
+
+.botao{display:inline-grid;place-content:center;width:min(390px,100%);aspect-ratio:660/104;padding:0 34px 3px;background:url(img/cereja.webp) center/100% 100%;color:#fff0c8;font:700 clamp(21px,2.3vw,25px)/1 Alegreya,Georgia,serif;text-align:center;text-decoration:none;text-shadow:0 2px 3px #000b}
+.botao:hover{background-image:url(img/cereja-mouse.webp)}.botao:active{background-image:url(img/cereja-aperta.webp)}
+.botao.verde{background-image:url(img/botao.webp)}.botao.verde:hover{background-image:url(img/botao-mouse.webp)}
+
+.heroi{position:relative;min-height:min(calc(100svh - 66px),860px);display:grid;align-items:center;background:url(img/fundo.jpg) 60% 45%/cover;isolation:isolate}
+.heroi::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#160a04e8,#160a04a8 38%,#160a0400 68%),linear-gradient(0deg,#1c0f08,#1c0f0800 26%)}
+.heroi .caixa{padding-block:48px 110px}
+.heroi h1 img{width:min(560px,100%);filter:drop-shadow(0 4px 14px #000a)}
+.heroi .lema{max-width:23ch;margin:30px 0 14px;font:italic 600 clamp(27px,3.4vw,40px)/1.15 Alegreya,Georgia,serif;text-shadow:0 2px 10px #000c}
+.heroi .txt{max-width:44ch;margin-bottom:28px;font-size:20px;text-shadow:0 1px 8px #000}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
+.sob{margin-top:14px;font-size:17px;text-shadow:0 1px 6px #000}
+
+.moldura{border:34px solid transparent;border-image:url(img/moldura.webp) 130/44px stretch;background:#1c0f08 padding-box;filter:drop-shadow(0 18px 34px #000a)}
+.moldura img,.moldura button{width:100%}
+.abre{display:block;padding:0;border:0;background:none;cursor:zoom-in}
+.mostra{margin-top:-84px;position:relative}
+
+.jornada{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:36px;list-style:none}
+.jornada img{height:138px;width:auto;margin:0 auto 12px;filter:drop-shadow(0 10px 8px #2a12055c)}
+.jornada li{text-align:center}
+.jornada p{margin-top:6px}
+
+.abas{display:flex;flex-wrap:wrap;gap:8px}
+.abas button{flex:1 1 auto;min-height:48px;padding:6px 18px;border:2px solid #8d5c27;border-radius:5px;background:#2c180d;color:var(--creme);font:700 19px/1.1 Alegreya,Georgia,serif;cursor:pointer}
+.abas button:hover{border-color:var(--ouro)}
+.abas button[aria-pressed=true]{background:#17604a;border-color:var(--ouro);color:#fff3d2}
+.eras{display:grid;gap:12px;margin:32px 0 26px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.quadro{border:12px solid transparent;border-image:url(img/quadro.webp) 34/16px stretch;background:#1c0f08 padding-box}
+.quadro img{width:100%;aspect-ratio:480/318;object-fit:cover}
+figcaption{padding:10px 6px 2px;font-weight:700}
+.sobre{margin-top:22px;font-size:20px;max-width:70ch;min-height:3.1em}
+
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:34px}
+.galeria img{width:100%;aspect-ratio:16/9;object-fit:cover}
+
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.teclas{margin-top:22px}
+.teclas div{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;padding:10px 0;border-top:1px solid #6b3d1766}
+.teclas dt b{display:inline-block;padding:3px 12px 5px;border-radius:5px;background:#33190b;color:var(--creme);box-shadow:0 3px 0 #160a04}
+.lista{margin-top:20px;padding-left:22px}.lista li{margin-bottom:10px}
+
+.ficha{display:grid;grid-template-columns:repeat(4,auto);gap:16px 40px;justify-content:start;margin:24px 0 28px}
+.ficha dt{font-size:16px}.ficha dd{font:700 24px/1.2 Alegreya,Georgia,serif;color:var(--ouro)}
+.passos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin-top:44px;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;padding-top:20px;border-top:2px solid #b07a35}
+.passos h3::before{content:counter(p) ". ";color:var(--ouro)}
+.passos p{margin-top:8px}
+.win{margin-top:18px;padding:18px 18px 16px;background:#0a5ea8;color:#fff;font:14px/1.4 'Segoe UI',system-ui,sans-serif}
+.win b{display:block;margin-bottom:6px;font-size:18px;font-weight:600}
+.win u{display:inline-block;margin-top:8px;font-weight:600}
+.win span{display:inline-block;margin-top:14px;padding:5px 14px;border:1.5px solid #fff}
+.sha{margin-top:34px;font-size:16px;overflow-wrap:anywhere}
+.sha code{font:14px/1.4 Consolas,monospace}
+
+.perg{display:grid;grid-template-columns:1fr 1fr;gap:30px 60px;margin-top:32px}
+.perg p{margin-top:6px}
+footer{padding-block:34px 44px;font-size:16px;border-top:2px solid #b07a35}
+footer p+p{margin-top:10px}
+dialog{max-width:min(1600px,96vw);padding:0;border:0;background:none;color:var(--creme)}
+dialog::backdrop{background:#0d0502ee}
+dialog img{max-height:84vh;width:auto;margin:auto}
+dialog form{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 4px}
+dialog button{min-height:44px;padding:4px 20px;border:2px solid #b07a35;border-radius:5px;background:#2c180d;color:var(--creme);font:700 18px Alegreya,Georgia,serif;cursor:pointer}
+
+@media(max-width:900px){
+ nav a:not(.fica){display:none}
+ .jornada{grid-template-columns:1fr 1fr}
+ .passos,.duas,.perg{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ body{font-size:17px}
+ .heroi{background-image:url(img/fundo-m.jpg);align-items:end}
+ .heroi::before{background:linear-gradient(0deg,#1c0f08 4%,#160a04c4 45%,#160a0466)}
+ .moldura{border-width:20px;border-image-width:26px}
+ .par,.galeria{grid-template-columns:1fr}
+ .abas button{flex:1 1 40%;padding-inline:8px}
+ .ficha{grid-template-columns:1fr 1fr}
+ .jornada img{height:104px}
+ .teclas div{grid-template-columns:128px 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="caixa">
+ <a href="#topo"><img src="img/logo.svg" alt="Coffea, início"></a>
+ <nav aria-label="Seções"><a href="#jogo">O jogo</a><a href="#eras">Eras e países</a><a href="#imagens">Imagens</a><a href="#jogar">Como jogar</a><a class="fica" href="#baixar">Baixar</a></nav>
+</div></header>
+
+<main id="topo">
+<section class="heroi"><div class="caixa">
+ <h1><img src="img/logo.svg" alt="Coffea: Império do Café" width="560" height="160"></h1>
+ <p class="lema">Do pé à xícara. Uma disputa de café, sem guerra.</p>
+ <p class="txt">Jogo de estratégia para Windows. Comece com três colonos na mata e chegue à fazenda do futuro antes do seu rival.</p>
+ <div class="acoes"><a class="botao" href="#baixar">Baixar para Windows</a><a class="botao verde" href="#imagens">Ver o jogo</a></div>
+ <p class="sob">Versão de teste, grátis. Windows 10 ou 11, 64 bits.</p>
+</div></section>
+
+<div class="caixa mostra"><div class="moldura"><button class="abre" data-g="0"><img src="img/t-fazenda.jpg" alt="Sede azul da fazenda, colonos reunidos no terreiro de terra e casas em obra" width="1600" height="900"></button></div></div>
+
+<section class="faixa" id="jogo"><div class="caixa duas">
+ <div><h2>Vence quem entende de café</h2><p class="intro">Você comanda a sua gente em tempo real, contra um rival do computador que joga pelas mesmas regras. Ganhe chegando primeiro à meta de moedas ou vendendo café especial.</p></div>
+ <ul class="lista">
+  <li>Cidades e vilas pelo mapa, cada uma pagando um preço.</li>
+  <li>Variedades de café, com florada, chumbinho, grão verde e cereja no pé.</li>
+  <li>Caça, pesca, lenha e roça para sustentar a turma.</li>
+  <li>Energia, máquinas e pesquisas que mudam a fazenda.</li>
+  <li>Sabotagem leve, sem armas nem mortes. Dá para desligar.</li>
+ </ul>
+</div></section>
+
+<section class="faixa juta"><div class="caixa">
+ <h2>O caminho de cada safra</h2>
+ <ol class="jornada">
+  <li><img src="img/i-colher.webp" alt=""><h3>Colher</h3><p>Primeiro o café silvestre da mata. Da segunda era em diante, os seus talhões.</p></li>
+  <li><img src="img/i-sol.webp" alt=""><h3>Secar</h3><p>No terreiro, de olho no tempo: chuva derruba a nota do lote.</p></li>
+  <li><img src="img/i-deposito.webp" alt=""><h3>Guardar</h3><p>Tulha e armazém seguram a safra até a hora certa.</p></li>
+  <li><img src="img/i-vender.webp" alt=""><h3>Vender</h3><p>A vila mais perto ou a cidade que paga mais? Você escolhe.</p></li>
+ </ol>
+</div></section>
+
+<section class="faixa couro" id="eras"><div class="caixa">
+ <h2>Quatro eras, quatro países</h2>
+ <p class="intro">Cada país constrói do seu jeito, da palha ao vidro solar. Escolha e veja a vila mudar.</p>
+ <div class="eras"><div class="abas" id="pais" role="group" aria-label="País"></div><div class="abas" id="era" role="group" aria-label="Era"></div></div>
+ <div class="par"><figure class="quadro"><img id="f1" src="img/brasil-2-casa.jpg" alt="" width="480" height="318"><figcaption>Casa</figcaption></figure><figure class="quadro"><img id="f2" src="img/brasil-2-vila.jpg" alt="" width="480" height="318"><figcaption>Centro da vila</figcaption></figure></div>
+ <p class="sobre" id="sobre" aria-live="polite"></p>
+</div></section>
+
+<section class="faixa" id="imagens"><div class="caixa">
+ <h2>Direto da tela do jogo</h2>
+ <div class="galeria" id="galeria"></div>
+</div></section>
+
+<section class="faixa juta" id="jogar"><div class="caixa duas">
+ <div><h2>Comande a fazenda</h2>
+ <dl class="teclas">
+  <div><dt><b>Arrastar</b></dt><dd>Seleciona os colonos</dd></div>
+  <div><dt><b>Botão direito</b></dt><dd>Manda colher, cortar lenha, caçar ou construir</dd></div>
+  <div><dt><b>B</b></dt><dd>Abre as construções</dd></div>
+  <div><dt><b>F2</b></dt><dd>Mostra os talhões e o que está maduro</dd></div>
+  <div><dt><b>G</b></dt><dd>Abre a árvore de tecnologias</dd></div>
+  <div><dt><b>1× 2× 4×</b></dt><dd>Velocidade da partida, na barra de cima</dd></div>
+ </dl></div>
+ <div><h2>A primeira safra</h2>
+ <ol class="lista">
+  <li>Selecione os três colonos e clique com o botão direito numa mancha de café da mata.</li>
+  <li>Mande alguém buscar comida e lenha. É o que sustenta a turma e as obras.</li>
+  <li>Construa um terreiro para secar o café e uma tulha para guardar.</li>
+  <li>Venda, contrate mais gente na sede e faça casas.</li>
+  <li>Reforme a sede e avance de era para plantar os seus talhões.</li>
+ </ol></div>
+</div></section>
+
+<section class="faixa couro" id="baixar"><div class="caixa">
+ <h2>Baixe e jogue</h2>
+ <dl class="ficha"><div><dt>Versão de teste</dt><dd id="versao">0.1.9</dd></div><div><dt>Download</dt><dd id="tamanho">730 MB</dd></div><div><dt>Sistema</dt><dd>Windows 10 ou 11</dd></div><div><dt>Espaço livre</dt><dd>2 GB</dd></div></dl>
+ <a class="botao" id="download">Baixar para Windows</a>
+ <p class="sob" id="estado">Só funciona em computador com Windows de 64 bits. De preferência com placa de vídeo dedicada.</p>
+ <ol class="passos">
+  <li><h3>Baixe o instalador</h3><p>É um arquivo só. Se o navegador disser que ele não é baixado com frequência, escolha manter o arquivo.</p></li>
+  <li><h3>Passe pelo aviso do Windows</h3><p>O jogo ainda não tem assinatura digital, então o Windows estranha. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Só faça isso com o arquivo baixado aqui.</p>
+   <div class="win" role="img" aria-label="Exemplo do aviso do Windows, com o link Mais informações e o botão Executar assim mesmo"><b>O Windows protegeu o computador</b>O aviso é parecido com este.<br><u>Mais informações</u><br><span>Executar assim mesmo</span></div></li>
+  <li><h3>Jogue</h3><p>A instalação não pede senha de administrador, e o jogo abre sozinho quando termina. Não precisa de conta nem de internet para jogar.</p><p id="reabrir"></p></li>
+ </ol>
+ <p class="sha">Para conferir o arquivo, SHA-256: <code id="sha"></code></p>
+</div></section>
+
+<section class="faixa"><div class="caixa">
+ <h2>Antes de testar</h2>
+ <div class="perg">
+  <div><h3>O jogo está pronto?</h3><p>Ainda não. Esta é uma versão de teste: pode ter erros, e o visual e as regras vão mudar.</p></div>
+  <div><h3>Dá para jogar com amigos?</h3><p>Por enquanto é você contra o computador. Multijogador e editor de mapas vêm depois.</p></div>
+  <div><h3>Achei um erro. E agora?</h3><p>Tire um print e mande para quem passou este link, contando o que você estava fazendo na hora.</p></div>
+  <div><h3>Como desinstalar?</h3><p>Nas Configurações do Windows, abra Aplicativos instalados, procure Coffea e clique em Desinstalar.</p></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="couro"><div class="caixa">
+ <p>Coffea: Império do Café. Projeto, direção, programação e arte da equipe do Coffea, com ajuda de inteligência artificial (Claude).</p>
+ <p>Parte dos efeitos sonoros do jogo: © Wildfire Games (0 A.D.), <a href="https://www.wildfiregames.com">wildfiregames.com</a>, licença <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, modificados. Outros efeitos: lolamadeus e Sheyvan (freesound.org, CC0). Instrumentos: FluidR3 GM, © Frank Wen (MIT). Feito com three.js (MIT).</p>
+ <p>Foto do cafezal: <a href="https://unsplash.com/photos/R5RDNgd82jw">Projeto Café Gato-Mourisco, Unsplash</a>. Letras: Alegreya e Alegreya Sans (licença OFL).</p>
+</div></footer>
+
+<dialog id="grande" aria-label="Imagem ampliada"><form method="dialog"><span id="leg"></span><button>Fechar</button></form><img id="gi" alt=""></dialog>
+
+<script src="versao.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const fotos=[
+ ['t-fazenda','A sede da fazenda nos Anos do Rádio'],['t-cais','O cais e os barcos na primeira era'],['t-cidade','Uma cidade que compra o seu café'],
+ ['t-etiopia','O casarão da Etiópia'],['t-talhoes','A lista de talhões avisa o que está maduro'],['t-moderna','Armazém solar e silos na Fazenda Moderna'],['t-futuro','A Fazenda do Futuro na Etiópia']];
+$('galeria').innerHTML=fotos.slice(1).map(([f,l],i)=>`<figure class="quadro"><button class="abre" data-g="${i+1}"><img src="img/${f}.jpg" alt="${l}" loading="lazy" width="760" height="428"></button><figcaption>${l}</figcaption></figure>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const [f,l]=fotos[b.dataset.g];$('gi').src=`img/${f}.jpg`;$('gi').alt=l;$('leg').textContent=l;$('grande').showModal()});
+$('grande').addEventListener('click',e=>{if(e.target===$('grande'))$('grande').close()});
+
+const paises=[['brasil','Brasil'],['etiopia','Etiópia'],['colombia','Colômbia'],['panama','Panamá']];
+const eras=[['Roça Antiga','Tudo na mão. Café só o silvestre, escondido em manchas na mata, mais caça, frutas e pesca.'],
+ ['Anos do Rádio','Os primeiros talhões plantados, o armazém, o lavador e a agrônoma.'],
+ ['Fazenda Moderna','Silo, irrigação e colheitadeira. A fazenda cresce e pede mais gente.'],
+ ['Fazenda do Futuro','Drones cuidam dos talhões e o secador solar acelera o terreiro.']];
+let p=0,e=1;
+const mostra=()=>{
+ const [id,nome]=paises[p];
+ $('f1').src=`img/${id}-${e+1}-casa.jpg`;$('f2').src=`img/${id}-${e+1}-vila.jpg`;
+ $('f1').alt=`Casa, ${nome}, ${eras[e][0]}`;$('f2').alt=`Centro da vila, ${nome}, ${eras[e][0]}`;
+ $('sobre').textContent=`${nome}, ${eras[e][0]}. ${eras[e][1]}`;
+ [...$('pais').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===p));[...$('era').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===e));
+};
+$('pais').innerHTML=paises.map(x=>`<button type="button">${x[1]}</button>`).join('');
+$('era').innerHTML=eras.map(x=>`<button type="button">${x[0]}</button>`).join('');
+$('pais').addEventListener('click',v=>{const i=[...$('pais').children].indexOf(v.target);if(i>=0){p=i;mostra()}});
+$('era').addEventListener('click',v=>{const i=[...$('era').children].indexOf(v.target);if(i>=0){e=i;mostra()}});
+mostra();
+
+const v=window.COFFEA;
+$('versao').textContent=v.versao;$('tamanho').textContent=Math.round(v.bytes/1048576)+' MB';$('sha').textContent=v.sha256;$('reabrir').textContent=v.reabrir;
+if(v.url)$('download').href=v.url;else{$('download').textContent='Download em breve';$('estado').textContent='O arquivo ainda está sendo enviado. Volte daqui a pouco.'}
+}</script>
+</body>
+</html>
