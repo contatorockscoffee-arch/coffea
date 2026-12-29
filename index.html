@@ -96,6 +96,13 @@ figcaption{padding:10px 6px 2px;font-weight:700}
 .sha{margin-top:34px;font-size:16px;overflow-wrap:anywhere}
 .sha code{font:14px/1.4 Consolas,monospace}
 
+.miudo{margin-top:18px;max-width:58ch;font-size:16px}
+.conta{display:grid;gap:4px}.conta label{margin-top:12px;font-weight:700}.conta small{font-size:15px}
+.conta input{width:100%;height:50px;padding:0 14px;border:2px solid #8d5c27;border-radius:5px;background:#fff7e4;color:var(--tinta);color-scheme:light;font:400 20px 'Alegreya Sans',sans-serif}
+.conta .botao,.feita .botao{margin-top:16px;border:0;cursor:pointer}.botao:disabled{filter:grayscale(.8)}
+.aviso{margin-top:10px;font-weight:700;color:var(--cereja)}.aviso:empty{display:none}
+.feita{outline:0}.feita p{margin-top:8px;font-size:20px}.juta :focus-visible{outline-color:#17604a}
+[hidden]{display:none!important}
 .perg{display:grid;grid-template-columns:1fr 1fr;gap:30px 60px;margin-top:32px}
 .perg p{margin-top:6px}
 footer{padding-block:34px 44px;font-size:16px;border-top:2px solid #b07a35}
@@ -128,7 +135,7 @@ dialog button{min-height:44px;padding:4px 20px;border:2px solid #b07a35;border-r
 <body>
 <header><div class="caixa">
  <a href="#topo"><img src="img/logo.svg" alt="Coffea, início"></a>
- <nav aria-label="Seções"><a href="#jogo">O jogo</a><a href="#eras">Eras e países</a><a href="#imagens">Imagens</a><a href="#jogar">Como jogar</a><a class="fica" href="#baixar">Baixar</a></nav>
+ <nav aria-label="Seções"><a href="#jogo">O jogo</a><a href="#eras">Eras e países</a><a href="#imagens">Imagens</a><a href="#jogar">Como jogar</a><a class="fica" href="#conta">Criar conta</a><a class="fica" href="#baixar">Baixar</a></nav>
 </div></header>
 
 <main id="topo">
@@ -136,7 +143,7 @@ dialog button{min-height:44px;padding:4px 20px;border:2px solid #b07a35;border-r
  <h1><img src="img/logo.svg" alt="Coffea: Império do Café" width="560" height="160"></h1>
  <p class="lema">Do pé à xícara. Uma disputa de café, sem guerra.</p>
  <p class="txt">Jogo de estratégia para Windows. Comece com três colonos na mata e chegue à fazenda do futuro antes do seu rival.</p>
- <div class="acoes"><a class="botao" href="#baixar">Baixar para Windows</a><a class="botao verde" href="#imagens">Ver o jogo</a></div>
+ <div class="acoes"><a class="botao" href="#conta">Criar conta e baixar</a><a class="botao verde" href="#imagens">Ver o jogo</a></div>
  <p class="sob">Versão de teste, grátis. Windows 10 ou 11, 64 bits.</p>
 </div></section>
 
@@ -196,18 +203,30 @@ dialog button{min-height:44px;padding:4px 20px;border:2px solid #b07a35;border-r
  </ol></div>
 </div></section>
 
+<section class="faixa juta" id="conta"><div class="caixa duas">
+ <div><h2>Crie a sua conta</h2><p class="intro">É grátis e liberada na hora. Com o mesmo apelido e senha você entra no lançador, que baixa o jogo e mantém tudo atualizado.</p>
+ <p class="miudo">Guardamos só o apelido, a senha embaralhada, a data de criação e a última vez que você abriu o lançador, com a versão do jogo. O dono do jogo vê essa lista, menos a senha. Para apagar a conta, peça a quem passou este link.</p></div>
+ <form class="conta" id="fconta">
+  <label for="cu">Apelido</label><input id="cu" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" required aria-describedby="cdica"><small id="cdica">De 3 a 20 letras sem acento, números, ponto ou traço.</small>
+  <label for="cs">Senha</label><input id="cs" name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="128" required aria-describedby="csd"><small id="csd">8 ou mais letras e números. Não use a mesma senha de outro site.</small>
+  <label for="cr">Repita a senha</label><input id="cr" type="password" autocomplete="new-password" maxlength="128" required>
+  <p class="aviso" id="cav" role="alert"></p><button class="botao" id="cb">Criar conta</button>
+ </form>
+ <div class="feita" id="feita" hidden tabindex="-1"><h3>Conta criada</h3><p>Seu apelido é <b id="cnome"></b>. Agora baixe o lançador e entre com ele.</p><a class="botao" href="#baixar">Ir para o download</a></div>
+</div></section>
+
 <section class="faixa couro" id="baixar"><div class="caixa">
  <h2>Baixe e jogue</h2>
- <dl class="ficha"><div><dt>Versão de teste</dt><dd id="versao">0.1.9</dd></div><div><dt>Download</dt><dd id="tamanho">730 MB</dd></div><div><dt>Sistema</dt><dd>Windows 10 ou 11</dd></div><div><dt>Espaço livre</dt><dd>2 GB</dd></div></dl>
- <a class="botao" id="download">Baixar para Windows</a>
+ <dl class="ficha"><div><dt>Versão de teste</dt><dd id="versao">0.1.9</dd></div><div><dt>Jogo completo</dt><dd id="tamanho">677 MB</dd></div><div><dt>Sistema</dt><dd>Windows 10 ou 11</dd></div><div><dt>Espaço livre</dt><dd>2 GB</dd></div></dl>
+ <a class="botao" id="download">Baixar o lançador</a>
  <p class="sob" id="estado">Só funciona em computador com Windows de 64 bits. De preferência com placa de vídeo dedicada.</p>
  <ol class="passos">
-  <li><h3>Baixe o instalador</h3><p>É um arquivo só. Se o navegador disser que ele não é baixado com frequência, escolha manter o arquivo.</p></li>
+  <li><h3>Baixe o lançador</h3><p>É um programa de <span id="tl"></span>. Se o navegador disser que ele não é baixado com frequência, escolha manter o arquivo.</p></li>
   <li><h3>Passe pelo aviso do Windows</h3><p>O jogo ainda não tem assinatura digital, então o Windows estranha. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Só faça isso com o arquivo baixado aqui.</p>
    <div class="win" role="img" aria-label="Exemplo do aviso do Windows, com o link Mais informações e o botão Executar assim mesmo"><b>O Windows protegeu o computador</b>O aviso é parecido com este.<br><u>Mais informações</u><br><span>Executar assim mesmo</span></div></li>
-  <li><h3>Jogue</h3><p>A instalação não pede senha de administrador, e o jogo abre sozinho quando termina. Não precisa de conta nem de internet para jogar.</p><p id="reabrir"></p></li>
+  <li><h3>Entre e jogue</h3><p>Entre com o seu apelido e senha e clique em <b>Baixar o jogo</b>. Depois é só abrir o Coffea pelo atalho da área de trabalho: as versões novas chegam sozinhas, baixando só o que mudou.</p><p>Sem internet dá para jogar por até 7 dias seguidos.</p></li>
  </ol>
- <p class="sha">Para conferir o arquivo, SHA-256: <code id="sha"></code></p>
+ <p class="sha">Para conferir o lançador, SHA-256: <code id="sha"></code></p>
 </div></section>
 
 <section class="faixa"><div class="caixa">
@@ -259,8 +278,21 @@ $('era').addEventListener('click',v=>{const i=[...$('era').children].indexOf(v.t
 mostra();
 
 const v=window.COFFEA;
-$('versao').textContent=v.versao;$('tamanho').textContent=Math.round(v.bytes/1048576)+' MB';$('sha').textContent=v.sha256;$('reabrir').textContent=v.reabrir;
-if(v.url)$('download').href=v.url;else{$('download').textContent='Download em breve';$('estado').textContent='O arquivo ainda está sendo enviado. Volte daqui a pouco.'}
+$('versao').textContent=v.versao;$('tamanho').textContent=Math.round(v.bytes/1e6)+' MB';$('sha').textContent=v.lancador.sha256;$('tl').textContent=Math.round(v.lancador.bytes/1e6)+' MB';
+$('download').href=v.lancador.url;
+
+const E={existe:'Esse apelido já tem dono. Escolha outro.',usuario:'O apelido só pode ter letras sem acento, números, ponto ou traço, de 3 a 20.',senha:'A senha precisa de 8 ou mais letras e números, diferente do apelido.',espere:'Muitas contas criadas daqui. Espere 15 minutos.',cheio:'O cadastro está fechado no momento.'};
+$('fconta').addEventListener('submit',async x=>{
+ x.preventDefault();const av=t=>{$('cav').textContent=t};av('');
+ if($('cs').value!==$('cr').value)return av('As duas senhas estão diferentes.');
+ $('cb').disabled=true;
+ try{
+  const r=await fetch(v.contas+'/api/criar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usuario:$('cu').value,senha:$('cs').value})}),d=await r.json();
+  if(!r.ok)av(E[d.erro]||'Não deu certo. Tente de novo.');
+  else{$('cnome').textContent=d.usuario;$('fconta').reset();$('fconta').hidden=true;$('feita').hidden=false;$('feita').focus()}
+ }catch{av('O servidor de contas não respondeu. Tente de novo daqui a pouco.')}
+ $('cb').disabled=false;
+});
 }</script>
 </body>
 </html>
